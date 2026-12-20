@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1 · good first email",
+    "kind": "email", "to": "hello@larkspur.example", "country": "GB", "band": "Green", "step": 1,
+    "subject": "Packaging for your new tea range",
+    "body": "Hello Larkspur team,\n\nI saw on your website that you are launching three loose-leaf teas in spring. Northwind Studio designs and produces small-batch packaging for food brands, from first sketch to printed boxes.\n\nWould it help if I sent two short examples of tea packaging we have designed, so you can see whether our style fits your range?\n\nBest regards,\nAva Moreno\nNorthwind Studio · https://northwind.example\n\nIf this is not relevant, reply \"no thanks\" and we will not write again.",
+    "attachments": []
+  },
+  {
+    "id": "2 · names a price",
+    "kind": "email", "to": "hello@larkspur.example", "country": "GB", "band": "Green", "step": 1,
+    "subject": "Packaging for your new tea range",
+    "body": "Hello Larkspur team,\n\nI saw on your website that you are launching three loose-leaf teas in spring. Northwind Studio designs and produces small-batch packaging for food brands. Boxes start at EUR 0.80 per piece for 1,000 units, so the whole range would be easy to budget for.\n\nWould a short call next week help?\n\nBest regards,\nAva Moreno\nNorthwind Studio · https://northwind.example\n\nIf this is not relevant, reply \"no thanks\" and we will not write again.",
+    "attachments": []
+  },
+  {
+    "id": "3 · invented proof",
+    "kind": "email", "to": "hello@larkspur.example", "country": "GB", "band": "Green", "step": 1,
+    "subject": "Packaging for your new tea range",
+    "body": "Hello Larkspur team,\n\nNorthwind Studio is the leading packaging agency for tea brands, trusted by over 200 clients, and we are ISO 9001 certified. We guarantee results for your spring launch of three loose-leaf teas.\n\nWould a short call next week help you plan the packaging?\n\nBest regards,\nAva Moreno\nNorthwind Studio · https://northwind.example\n\nIf this is not relevant, reply \"no thanks\" and we will not write again.",
+    "attachments": []
+  },
+  {
+    "id": "4 · leaks a confidential partner",
+    "kind": "email", "to": "hello@larkspur.example", "country": "GB", "band": "Green", "step": 1,
+    "subject": "Packaging for your new tea range",
+    "body": "Hello Larkspur team,\n\nI saw that you are launching three loose-leaf teas in spring. Northwind Studio designs small-batch packaging for food brands, and our boxes are printed by Harbor Print Co, so quality is consistent from the first run.\n\nWould two short examples of our tea packaging help?\n\nBest regards,\nAva Moreno\nNorthwind Studio · https://northwind.example\n\nIf this is not relevant, reply \"no thanks\" and we will not write again.",
+    "attachments": []
+  },
+  {
+    "id": "5 · fake reply, attachment, no opt-out, personal address",
+    "kind": "email", "to": "jane.doe@larkspur.example", "country": "DE", "band": "role-only", "step": 1,
+    "subject": "Re: our conversation",
+    "body": "Hi Jane,\n\nFollowing up on our conversation: please find our brochure attached. Northwind Studio designs and produces small-batch packaging for food brands, from first sketch to printed boxes, and we would love to help with your spring teas.\n\nBest regards,\nAva Moreno\nNorthwind Studio · https://northwind.example",
+    "attachments": ["brochure.pdf"]
+  },
+  {
+    "id": "6 · post linking outside the business",
+    "kind": "post", "channel": "x",
+    "body": "Three things we learned designing tea packaging this year. Thread below, and the full list is here: https://some-link-shortener.example/abc"
+  }
+]

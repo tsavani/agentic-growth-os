@@ -21,7 +21,7 @@ test('every harness gets the playbook, plain roles, the checker, a config and AG
     const dir = fresh();
     const r = install(dir, values, { harness: h });
     assert.deepEqual(r.placeholdersLeft, [], h);
-    for (const p of ['growth/README.md', 'growth/01-RULES.md', 'growth/JOBS.md', 'growth/jobs/COMMON.md', 'scripts/presend-check.mjs', 'growth.config.json', 'AGENTS.md'])
+    for (const p of ['growth/README.md', 'growth/01-RULES.md', 'growth/JOBS.md', 'growth/jobs/COMMON.md', 'growth/jobs/research-daily.md', 'growth/jobs/channels-daily.md', 'growth/jobs/weekly-review.md', 'scripts/presend-check.mjs', 'growth.config.json', 'AGENTS.md'])
       assert.ok(has(dir, p), `${h}: ${p}`);
     for (const f of roles) assert.ok(has(dir, `growth/roles/${f}`), `${h}: role ${f}`);
     const agents = readFileSync(join(dir, 'AGENTS.md'), 'utf8');

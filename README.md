@@ -22,6 +22,7 @@ guard-railed team.
 | Agents | `templates/agents/` | growth-lead, creative-director, lead-researcher, compliance-gate, outreach-writer, content-marketer, social-manager, ads-analyst, marketplace-manager, pipeline-manager, devils-advocate, confidentiality-guard |
 | Installer | `scripts/init.mjs` | Copies everything into a project for your agent tool (`--harness`), fills `{{PLACEHOLDERS}}`, never overwrites, lists anything left to fill or merge |
 | Tool-neutral core | `templates/AGENTS.md`, `growth/roles/` | The rules and every role as plain Markdown that any model can follow |
+| Jobs | `templates/growth/jobs/` | `COMMON.md` header plus three jobs: `research-daily`, `channels-daily` (drafts only), `weekly-review` |
 | Job guide | `templates/growth/JOBS.md` | Scheduling the jobs with the Claude app, cron + any agent CLI, or any scheduler |
 
 ## How it runs
@@ -64,9 +65,17 @@ the checker and a config. The checker is plain Node.js with no model inside, so 
 model wrote the text. Judgement steps (scoring, qualifying, writing) depend on the model: smaller or local models
 follow long rulebooks less reliably, so keep the checker strict and review their drafts.
 
-## Quick start
+## See it work in a minute
 ```bash
 git clone https://github.com/tsavani/agentic-growth-os && cd agentic-growth-os
+npm run demo
+```
+Six drafts for a made-up business ([`examples/demo/`](examples/demo/)): one may leave; the others are blocked for a
+price, invented proof, a confidential partner's name, a fake "Re:" with an attachment and no opt-out, and a link
+outside the business. No model is involved.
+
+## Quick start
+```bash
 npm test
 cp examples/values.example.json /tmp/values.json        # fill in your business
 node scripts/init.mjs --target ../my-project --values /tmp/values.json --harness claude --dry-run
@@ -118,6 +127,10 @@ suite includes a privacy scan.
 npm test
 ```
 
+## Licence
+[Apache-2.0](LICENSE): use it, change it, ship it in your own projects, commercial ones included. Keep the licence
+notice.
+
 ## Status
-Version 0.1. No licence has been chosen yet, so all rights are reserved by default; open an issue if you'd like to
-reuse it.
+Version 0.1. The checker and installer are tested on every pull request; the job prompts and roles are starting
+points you adapt to your business.

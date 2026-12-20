@@ -1,0 +1,12 @@
+{
+  "brandName": "Northwind Studio",
+  "ownDomains": ["northwind.example"],
+  "signaturePatterns": ["Northwind Studio", "northwind\\.example"],
+  "experience": { "years": "12", "attributedBy": ["founders?"], "allowedPrefix": "backed by" },
+  "roleOnlyBands": ["role-only"],
+  "blockedBands": ["Red"],
+  "addressCountries": ["US", "CA"],
+  "falseClaims": [["\\bISO ?9001\\b", "no ISO 9001 certificate"]],
+  "identityLeaks": [],
+  "conditionalClaims": []
+}
