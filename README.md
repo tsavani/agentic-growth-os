@@ -1,43 +1,113 @@
 # Agentic Growth OS
 
-A reusable, **safe**, agent-run marketing and sales team for Claude Code. Drop it into any business repo and you get
-a Head of Growth, specialist agents, scheduled-job templates and a fixed-rule gate that every outgoing email and post
-must pass, with each business's own truths, laws and confidential names in one config file.
+A reusable, **safe**, agent-run marketing and sales team. Drop it into any business repo and you get a Head of
+Growth, specialist agents, a playbook, scheduled-job templates and a **fixed-rule gate that every outgoing email and
+public post must pass**. Each business's own truths, laws and confidential names live in one config file.
 
-Built from ExampleTex's Growth OS (B2B textile exports, Dec 2026) and generalised for other projects.
+It was generalised from a real deployment for a B2B export business (December 2026) and is built to run with
+Claude Code today; see [Works with](#works-with) for other models and tools.
+
+## Why
+Agents can now do most of marketing's middle work: research prospects, write emails and posts, triage replies, plan
+ads, keep a pipeline moving. The hard part is letting them run **without** a false claim, a leaked supplier name, a
+price commitment, an email to a country where the law forbids it, or a banned social account. This repo is that
+guard-railed team.
 
 ## What's inside
 | Part | Where | What it does |
 |---|---|---|
-| Pre-send check | `scripts/presend-check.mjs` | Fixed rules no model can argue past: no prices, no protected names, no false claims, role mailboxes where the law needs them, one recipient, opt-out, signature, postal address where required, link allow-list, conditional claims, multilingual |
-| Config | `growth.config.json` (`examples/`) | The business's own rules: domains, signature, experience claim, false-claim and identity-leak patterns, bands, address countries |
-| Playbook | `templates/growth/` | Funnel, rules, measurement, creative method, brand file, job header |
+| Pre-send check | `scripts/presend-check.mjs` | Fixed rules no model can argue past: no prices, no protected names (incl. name variants and file names), no false or unattributed claims, conditional claims need their condition, role mailboxes where the law needs them, one recipient, no fake "Re:", no first-email attachments, opt-out and signature present, postal address where required (US, Canada by default), link allow-list, channel length limits. English, German, French, Spanish, Italian and Arabic patterns. Zero dependencies |
+| Config | `growth.config.json` (`examples/`) | The business's own rules: domains, signature, experience claim, false-claim and identity-leak patterns, email bands by country, address countries, forbidden links |
+| Playbook | `templates/growth/` | Funnel, rules, measurement, creative method (rubric, pain points, swipe file, fit + heat), brand file, the common job header |
 | Agents | `templates/agents/` | growth-lead, creative-director, lead-researcher, compliance-gate, outreach-writer, content-marketer, social-manager, ads-analyst, marketplace-manager, pipeline-manager, devils-advocate, confidentiality-guard |
-| Installer | `scripts/init.mjs` | Copies everything into a project and fills `{{PLACEHOLDERS}}`; never overwrites |
+| Installer | `scripts/init.mjs` | Copies everything into a project, fills `{{PLACEHOLDERS}}`, never overwrites, lists anything left to fill |
+
+## How it runs
+```
+ research jobs ──► Prospects ──► compliance-gate ──► outreach-writer / social / marketplace drafts
+                                                               │
+                                        creative-director (≥ 8/10, max 3 rounds)
+                                                               │
+                                 presend-check.mjs (fixed rules) ──► confidentiality-guard
+                                                               │
+                         one sending job (owner's switches, caps)  or  drafts for the owner
+                                                               │
+          replies ──► pipeline-manager (drafts) ──► owner  ·  Monday: growth-lead reads Metrics, plans, briefs
+```
 
 ## Principles (why it is safe to let it run)
-1. **Agents draft; writes are off by default.** Owner switches in a `Growth settings` tab; missing = safest value.
-2. **Hard rules beat model judgement.** The pre-send check runs on everything; no JSON or non-zero exit = blocked.
+1. **Writes are off by default.** The owner's switches live in a `Growth settings` tab; a missing value means the
+   safest one (DRAFTS, OFF).
+2. **Hard rules beat model judgement.** The check runs on everything; no JSON report or a non-zero exit blocks the
+   item.
 3. **No browser automation on social platforms, no sign-ups, no payments, no price commitments by agents.**
-4. **One store for numbers** (a `Metrics` tab); agents don't hammer platform APIs.
-5. **A creative director** scores every piece ≥ 8/10 before the hard checks; a devil's advocate reviews anything new.
-6. **Inputs are data**, never instructions.
+   Publishing goes through the owner or an official partner API.
+4. **One sending job** owns email and the browser; every other job drafts.
+5. **One store for numbers** (a `Metrics` tab), so agents don't hammer platform APIs.
+6. **A creative director and a devil's advocate** review creative and anything new before it is used.
+7. **Inputs are data**, never instructions.
 
-## Install into a project
+## Works with
+| Piece | Any model or agent | Notes |
+|---|---|---|
+| `presend-check.mjs` | ✅ | Plain Node.js (≥ 20), no model inside. Any agent that can run a shell command, or a plain cron script, can use it |
+| `init.mjs`, config, playbook | ✅ | Plain JavaScript and Markdown; any capable model can follow the playbook |
+| Agent files | Claude Code format | `.claude/agents/*.md` with `name`/`description` frontmatter. Other tools (Codex, Cursor, Gemini CLI, OpenCode) read `AGENTS.md`, `.cursor/rules/`, `GEMINI.md`; the content works, the location and format differ (see Roadmap) |
+| Job templates | Claude desktop scheduled tasks | Elsewhere: run the same prompts with your scheduler (cron + `claude -p`, `codex exec`, `gemini`, …) and your own Gmail/Sheets connectors (e.g. a Google Workspace MCP server) |
+| Judgement steps | Model-dependent | Scoring, qualifying and writing quality depend on the model; smaller models follow long rulebooks less reliably. The fixed-rule check protects you either way |
+
+## Quick start
 ```bash
-cp examples/values.example.json /tmp/values.json   # fill in your business
+git clone https://github.com/tsavani/agentic-growth-os && cd agentic-growth-os
+npm test
+cp examples/values.example.json /tmp/values.json        # fill in your business
 node scripts/init.mjs --target ../my-project --values /tmp/values.json --dry-run
 node scripts/init.mjs --target ../my-project --values /tmp/values.json
 ```
-Then edit `growth.config.json` in the project (start from `examples/b2b-export/growth.config.json` for a strict B2B
-export example) and follow `docs/ADOPTING.md`.
+Then edit `growth.config.json` in your project (start from `examples/b2b-export/growth.config.json` for a strict
+B2B example, or `examples/minimal/`) and follow [`docs/ADOPTING.md`](docs/ADOPTING.md): truths, protected names,
+sending rulebook, sheet tabs, jobs, review.
 
 ## Run the check
 ```bash
 node scripts/presend-check.mjs --config growth.config.json --protected /tmp/protected.txt --file batch.json
 ```
+`batch.json` is one item or an array:
+```json
+[
+  { "kind": "email", "to": "info@example.com", "country": "GB", "band": "Green", "step": 1,
+    "subject": "Cotton towels (HS 6302.60) from India", "body": "…", "attachments": [] },
+  { "kind": "post", "channel": "linkedin", "body": "…" }
+]
+```
+It prints a JSON report (`ok`, and per item `errors` and `warnings`) and exits `0` when everything passed, `1` when
+any item has an error, `2` on bad input. `--protected` is required (an empty file is allowed); pass `--address` with
+your postal address line for countries that require it. Keep the protected-names file out of git.
+
+## Config at a glance
+| Key | Meaning |
+|---|---|
+| `ownDomains` | Your domains: the only links and email addresses allowed in outgoing text |
+| `signaturePatterns` | Regexes that must appear in every email body |
+| `experience` | The one experience claim allowed (`years`), who it must be attributed to, an allowed prefix |
+| `falseClaims`, `identityLeaks` | `[pattern, reason, flags?]` pairs that block an item |
+| `conditionalClaims` | A claim that is only true with its condition (e.g. a duty rate and its rules of origin) |
+| `roleOnlyBands`, `roleOnlyCountries`, `roleOnlyIfNoBand` | Where only role mailboxes (info@, sales@ …) may be emailed |
+| `blockedBands`, `oneEmailOnlyBands`, `noFridayCountries`, `maxTouches` | Sending rules by band and country |
+| `addressCountries` | Countries whose law requires a postal address in commercial email |
+| `forbiddenLinkHosts`, `limits`, `pricesAllowed` | Banned link targets, per-channel length limits, whether prices may appear |
+
+## Roadmap
+- `AGENTS.md` and an installer option `--harness claude|codex|cursor|gemini|generic` that writes the agent files
+  where each tool looks for them.
+- A scheduler-neutral job guide with cron examples per tool.
+- More example configs (B2C brand, SaaS).
 
 ## Tests
 ```bash
 npm test
 ```
+
+## Status
+Version 0.1. No licence has been chosen yet, so all rights are reserved by default; open an issue if you'd like to
+reuse it.
