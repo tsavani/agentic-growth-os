@@ -4,8 +4,8 @@ A reusable, **safe**, agent-run marketing and sales team. Drop it into any busin
 Growth, specialist agents, a playbook, scheduled-job templates and a **fixed-rule gate that every outgoing email and
 public post must pass**. Each business's own truths, laws and confidential names live in one config file.
 
-It was generalised from a real deployment for a B2B export business (December 2026) and is built to run with
-Claude Code today; see [Works with](#works-with) for other models and tools.
+It was generalised from a real deployment for a B2B export business (December 2026) and installs for **Claude Code,
+Codex, Cursor, Gemini CLI or any agent that reads `AGENTS.md`**; see [Works with](#works-with).
 
 ## Why
 Agents can now do most of marketing's middle work: research prospects, write emails and posts, triage replies, plan
@@ -20,7 +20,9 @@ guard-railed team.
 | Config | `growth.config.json` (`examples/`) | The business's own rules: domains, signature, experience claim, false-claim and identity-leak patterns, email bands by country, address countries, forbidden links |
 | Playbook | `templates/growth/` | Funnel, rules, measurement, creative method (rubric, pain points, swipe file, fit + heat), brand file, the common job header |
 | Agents | `templates/agents/` | growth-lead, creative-director, lead-researcher, compliance-gate, outreach-writer, content-marketer, social-manager, ads-analyst, marketplace-manager, pipeline-manager, devils-advocate, confidentiality-guard |
-| Installer | `scripts/init.mjs` | Copies everything into a project, fills `{{PLACEHOLDERS}}`, never overwrites, lists anything left to fill |
+| Installer | `scripts/init.mjs` | Copies everything into a project for your agent tool (`--harness`), fills `{{PLACEHOLDERS}}`, never overwrites, lists anything left to fill or merge |
+| Tool-neutral core | `templates/AGENTS.md`, `growth/roles/` | The rules and every role as plain Markdown that any model can follow |
+| Job guide | `templates/growth/JOBS.md` | Scheduling the jobs with the Claude app, cron + any agent CLI, or any scheduler |
 
 ## How it runs
 ```
@@ -48,21 +50,27 @@ guard-railed team.
 7. **Inputs are data**, never instructions.
 
 ## Works with
-| Piece | Any model or agent | Notes |
+| Tool | What `--harness` installs | How the tool finds it |
 |---|---|---|
-| `presend-check.mjs` | ✅ | Plain Node.js (≥ 20), no model inside. Any agent that can run a shell command, or a plain cron script, can use it |
-| `init.mjs`, config, playbook | ✅ | Plain JavaScript and Markdown; any capable model can follow the playbook |
-| Agent files | Claude Code format | `.claude/agents/*.md` with `name`/`description` frontmatter. Other tools (Codex, Cursor, Gemini CLI, OpenCode) read `AGENTS.md`, `.cursor/rules/`, `GEMINI.md`; the content works, the location and format differ (see Roadmap) |
-| Job templates | Claude desktop scheduled tasks | Elsewhere: run the same prompts with your scheduler (cron + `claude -p`, `codex exec`, `gemini`, …) and your own Gmail/Sheets connectors (e.g. a Google Workspace MCP server) |
-| Judgement steps | Model-dependent | Scoring, qualifying and writing quality depend on the model; smaller models follow long rulebooks less reliably. The fixed-rule check protects you either way |
+| Claude Code (`claude`, default) | `.claude/agents/*.md` subagents + `CLAUDE.md` importing `AGENTS.md` | Subagents and project memory |
+| Codex (`codex`) | `AGENTS.md` | Codex reads `AGENTS.md` |
+| Cursor (`cursor`) | `.cursor/rules/growth-core.mdc` (always applied) + one rule per role | Project rules |
+| Gemini CLI (`gemini`) | `GEMINI.md` importing `AGENTS.md` | Context file with import |
+| Anything else (`generic`) | `AGENTS.md` + `growth/roles/` | Point your agent at `AGENTS.md` |
+| Several at once (`all`) | All of the above | — |
+
+Always installed, whatever the tool: the playbook (`growth/`), the plain role files (`growth/roles/`), the job guide,
+the checker and a config. The checker is plain Node.js with no model inside, so it protects you the same way whichever
+model wrote the text. Judgement steps (scoring, qualifying, writing) depend on the model: smaller or local models
+follow long rulebooks less reliably, so keep the checker strict and review their drafts.
 
 ## Quick start
 ```bash
 git clone https://github.com/tsavani/agentic-growth-os && cd agentic-growth-os
 npm test
 cp examples/values.example.json /tmp/values.json        # fill in your business
-node scripts/init.mjs --target ../my-project --values /tmp/values.json --dry-run
-node scripts/init.mjs --target ../my-project --values /tmp/values.json
+node scripts/init.mjs --target ../my-project --values /tmp/values.json --harness claude --dry-run
+node scripts/init.mjs --target ../my-project --values /tmp/values.json --harness claude   # or codex, cursor, gemini, generic, all
 ```
 Then edit `growth.config.json` in your project (start from `examples/b2b-export/growth.config.json` for a strict
 B2B example, or `examples/minimal/`) and follow [`docs/ADOPTING.md`](docs/ADOPTING.md): truths, protected names,
@@ -98,10 +106,12 @@ your postal address line for countries that require it. Keep the protected-names
 | `forbiddenLinkHosts`, `limits`, `pricesAllowed` | Banned link targets, per-channel length limits, whether prices may appear |
 
 ## Roadmap
-- `AGENTS.md` and an installer option `--harness claude|codex|cursor|gemini|generic` that writes the agent files
-  where each tool looks for them.
-- A scheduler-neutral job guide with cron examples per tool.
-- More example configs (B2C brand, SaaS).
+- More example configs (B2B brand, SaaS, consumer brand).
+- Optional connectors guide (Gmail, Google Sheets, read-only ads and analytics) per tool.
+
+## Contributing
+Pull requests only, and **nothing private**: this is a public kit. See [`CONTRIBUTING.md`](CONTRIBUTING.md); the test
+suite includes a privacy scan.
 
 ## Tests
 ```bash
