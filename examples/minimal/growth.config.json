@@ -1,0 +1,11 @@
+{
+  "brandName": "Acme",
+  "ownDomains": ["acme.example"],
+  "signaturePatterns": ["Acme", "acme\\.example"],
+  "experience": null,
+  "roleOnlyBands": ["role-only"],
+  "addressCountries": ["US", "CA"],
+  "falseClaims": [],
+  "identityLeaks": [],
+  "conditionalClaims": []
+}

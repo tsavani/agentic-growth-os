@@ -1,0 +1,35 @@
+{
+  "brandName": "ExampleTex",
+  "ownDomains": ["exampletex.example"],
+  "signaturePatterns": ["ExampleTex\\s*[–-]\\s*a brand of Example Trading", "exampletex\\.example"],
+  "experience": { "years": "20", "attributedBy": ["founders?", "founding team", "Gründer", "fondateurs", "fundadores", "fondatori"], "allowedPrefix": "backed by" },
+  "roleOnlyBands": ["role-only", "role-only-once"],
+  "roleOnlyCountries": ["AE", "KW", "SA", "QA", "OM", "BH"],
+  "roleOnlyIfNoBand": ["AL","AD","AT","BA","BG","CH","CY","CZ","DE","DK","EE","ES","GR","HR","HU","IS","IT","LI","LT","LU","LV","MC","MD","ME","MK","MT","PL","PT","RO","RS","SI","SK","SM","UA","XK",
+    "DZ","AO","BJ","BW","BF","BI","CV","CM","TD","KM","CG","DJ","EG","GQ","ER","SZ","ET","GA","GM","GH","GN","GW","CI","KE","LS","LR","MG","MW","ML","MR","MU","MA","MZ","NA","NE","NG","RW","ST","SN","SC","SL","ZA","TZ","TG","TN","UG","ZM"],
+  "blockedBands": ["Red", "Blocked", "Restricted"],
+  "oneEmailOnlyBands": ["role-only-once"],
+  "noFridayCountries": ["SA", "QA", "OM"],
+  "addressCountries": ["US", "CA"],
+  "maxTouches": 4,
+  "falseClaims": [
+    ["\\bour (?:own )?(?:factory|factories|mill|mills|plant|weaving unit)\\b|\\b(?:unsere?r? (?:eigene[nr]? )?(?:Weberei|Fabrik|Spinnerei|Färberei|Produktion)|notre (?:propre )?(?:usine|filature|tissage)|nuestra (?:propia )?(?:fábrica|planta)|la nostra (?:fabbrica|tessitura))\\b|مصنعنا|مصانعنا", "claims a factory or mill of its own (it is a trader/sourcing partner)"],
+    ["\\b(?:we are|we're|ExampleTex is) (?:fully )?(?:OEKO-?TEX|GOTS|BSCI|SEDEX|ISO|WRAP|GRS)[\\s-]*(?:certified|accredited)|\\b(?:OEKO-?TEX|GOTS|BSCI|SEDEX|GRS)[\\s-]*(?:zertifiziert|certifiée?s?|certificad[oa]s?|certificat[oi])\\b", "claims a certificate the business does not hold"],
+    ["\\b(?:since|established|founded|gegründet|fondée?|seit|depuis|desde|dal)\\s+(?:in\\s+)?(?:19\\d\\d|20[01]\\d|202[0-5])\\b", "claims an old founding date (newly registered company)"],
+    ["\\b(?:offices?|branch(?:es)?|warehouse|subsidiary) in (?:Germany|the UK|London|Dubai|Europe|the USA|New York|Frankfurt|Berlin|Munich|Hamburg|Paris|Manchester)\\b|\\b(?:German|European|UK|British|Dubai|US|American) (?:office|branch|subsidiary|warehouse)\\b|\\b(?:Büro|Niederlassung|bureau|oficina|ufficio) (?:in|à|en|a) (?:Deutschland|Frankfurt|Berlin|München|Hamburg|Paris|Madrid|Milano|Dubai|London)\\b", "claims an office the business does not have"],
+    ["\\b(?:UFLPA|REACH|CPSIA|Prop(?:osition)? ?65)[- ](?:compliant|certified|approved)\\b", "regulatory compliance claim that needs proof per order"],
+    ["\\b50\\s*years\\b", "\"50 years\" is not true"]
+  ],
+  "identityLeaks": [
+    ["\\b\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\\b", "contains a GSTIN", "u"],
+    ["\\b[A-Z]{5}\\d{4}[A-Z]\\b", "contains a PAN", "u"],
+    ["(?:\\+91[\\s-]?|\\b0)?\\b[6-9]\\d{4}[\\s-]?\\d{5}\\b", "contains an Indian phone number (could be a manufacturer's)"],
+    ["\\b(?:GIDC|Plot No\\.?|Plot No|Survey No|Industrial Estate)\\b", "location below cluster level (could identify a manufacturer)"],
+    ["\\b[\\w-]+\\.(?:in|co\\.in|net\\.in)\\b", "an Indian website domain (could identify a manufacturer)"]
+  ],
+  "conditionalClaims": [
+    { "claim": "\\b0\\s?%\\s*(?:UK |EU |UAE |import )?(?:customs )?dut(?:y|ies)\\b|\\bduty[- ]free\\b|\\bzero[- ]duty\\b|\\bzollfrei\\b", "condition": "rules of origin|qualifying (?:goods|origin|products)|origin rules|for goods (?:that )?meet|Ursprungsregeln|règles d['’]origine|reglas de origen|regole di origine", "why": "duty claim without its condition (add \"for goods meeting the rules of origin\")" }
+  ],
+  "protectedNameSuffixes": ["mills?", "textiles?", "fabrics?", "industries", "industry", "exports?", "impex", "creations?", "fashions?", "silks?", "weaving", "knits?", "processors?", "pvt\\.?", "private", "ltd\\.?", "limited", "llp", "co\\.?", "company", "and sons"],
+  "forbiddenLinkHosts": [["(?:facebook|instagram)\\.com", "Meta link (no Meta accounts)"], ["linkedin\\.com/in/", "a personal LinkedIn profile"]]
+}
